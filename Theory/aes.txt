@@ -1,0 +1,17 @@
+he Advanced Encryption Standard (AES) supports key lengths of 128, 192, and 256 bits. These key lengths correspond to AES-128, AES-192, and AES-256, respectively. The number in each specification represents the length of the key used in the encryption and decryption processes.
+
+AES-128 uses a 128-bit key.
+AES-192 uses a 192-bit key.
+AES-256 uses a 256-bit key.
+The choice of key length depends on the desired level of security and the specific requirements of the application. Generally, longer key lengths provide stronger security, but they may also require more computational resources. AES-128 is widely used and considered secure for many applications.
+
+
+
+
+########################
+To determine the AES key size being used, you need to know the length of the normal_key. If it's 16 bytes (128 bits), it's AES-128; if it's 24 bytes (192 bits), it's AES-192; and if it's 32 bytes (256 bits), it's AES-256.
+#########################
+
+
+
+

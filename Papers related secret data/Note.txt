@@ -1,0 +1,5 @@
+This is a sample paper related to the secret data adding. In our project, we opted for a straightforward approach to concatenate secret data. We refrained from employing any complex methods for incorporating secret data.
+
+
+
+Feel free to explore additional research papers on this topic.

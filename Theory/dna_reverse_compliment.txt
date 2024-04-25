@@ -1,0 +1,11 @@
+In the given code, the reverse_complement method is part of the Biopython library, specifically from the Bio.Seq module. Biopython is a collection of Python tools for computational biology, and Seq is a class in Biopython that represents biological sequences (like DNA sequences).
+
+The reverse_complement method is used to obtain the reverse complement of a DNA sequence. In molecular biology, the reverse complement of a DNA sequence is formed by reversing the sequence and replacing each base with its complementary base (A with T, T with A, C with G, and G with C).
+
+
+
+If the original DNA sequence is "ATCG," the reverse is "GCTA," and the reverse complement would be "TAGC."
+
+
+If the original DNA sequence is "GATCGATC," the reverse is "CTAGATCG," and the reverse complement would be "CGATCTAG."
+
