@@ -1,0 +1,7 @@
+50kb -  AES Encrytion:0.0012ms, DNA Encrytion: 0.0956sec || AES time:0.4327ms, Decrytion time: 0.0320sec
+100kb - AES Encrytion:0.0042ms, DNA Encrytion: 0.1974sec || AES time:0.7026ms, Decrytion time: 0.0772sec
+128kb - AES Encrytion:0.0015ms, DNA Encrytion: 0.2066sec || AES time:0.6259ms, Decrytion time: 0.2028sec
+256kb - AES Encrytion:0.0032ms, DNA Encrytion: 0.3886sec || AES time:1.7733ms, Decrytion time: 0.1210sec
+512kb - AES Encrytion:0.0012ms, DNA Encrytion: 0.7802sec || AES time:3.4936ms, Decrytion time: 0.2205sec
+1024kb- AES Encrytion:0.0016ms, DNA Encrytion: 1.5069sec || AES time:6.3174ms, Decrytion time: 0.3986sec
+2065kb- AES Encrytion:0.0041ms, DNA Encrytion: 2.0548sec || AES time:9.7989ms, Decrytion time: 0.9159sec

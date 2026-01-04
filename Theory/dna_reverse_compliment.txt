@@ -5,6 +5,7 @@ The reverse_complement method is used to obtain the reverse complement of a DNA 
 
 
 If the original DNA sequence is "ATCG," the reverse is "GCTA," and the reverse complement would be "TAGC."
+If the original DNA sequence is "ATCGACGT," the reverse is "TGCAGCTA," and the reverse complement would be "TAGCCATG."
 
 
 If the original DNA sequence is "GATCGATC," the reverse is "CTAGATCG," and the reverse complement would be "CGATCTAG."

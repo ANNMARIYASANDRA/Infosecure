@@ -29,7 +29,7 @@ def binary_to_dna(binary_str):
 def dna_encrypt(key):
     """
     Performs DNA encryption on the given key.
-
+, 
     Parameters:
     key (str): The key to be encrypted.
 
@@ -38,7 +38,6 @@ def dna_encrypt(key):
     """
     # Convert the key to binary representation
     binary_representation = bin(int.from_bytes(key.encode(), 'big'))[2:]
-    
     # Convert the binary representation to DNA sequence
     dna_seq = binary_to_dna(binary_representation)
 

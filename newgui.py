@@ -12,6 +12,8 @@ import os
 from sec_enhance import *
 from dna_mapping import *
 from apply_aes import *
+import time
+import timeit
 
 
 _root_window = Tk()
@@ -35,7 +37,7 @@ def calculate_cosine_similarity(plaintext, obfuscated_plaintext):
     # Tokenize the texts
     vectorizer = CountVectorizer().fit([plaintext, obfuscated_plaintext])
     vectors = vectorizer.transform([plaintext, obfuscated_plaintext])
-
+    print('vectorizer', vectors)
     # Calculate cosine similarity
     cosine_sim = cosine_similarity(vectors)
 
@@ -44,6 +46,7 @@ def calculate_cosine_similarity(plaintext, obfuscated_plaintext):
 
 def File_Dec(selected_file_entry,field_char):
     try:
+        file_decryption_time = timeit.default_timer()
         # Get the key
         normal_key = field_char.get()
 
@@ -56,8 +59,11 @@ def File_Dec(selected_file_entry,field_char):
 
         # Decrypt using the provided key
         dna_encrypted_key = dna_encrypt(normal_key)
+
+        aes_decryption_time = timeit.default_timer()
         aes_key = dna_encrypted_key.encode()
         decrypted_text = aes_decrypt(aes_key, encrypted_text[:encrypted_text_length])
+        aes_decryption_time = timeit.default_timer() - aes_decryption_time
 
         # Extract secret data using steganography
         extracted_secret_data = extract_secret_data(encrypted_text, encrypted_text_length)
@@ -73,6 +79,9 @@ def File_Dec(selected_file_entry,field_char):
         
         with open("secret_data.txt", 'w') as secret_file:
             secret_file.write(extracted_secret_data)
+        
+        print("AES time:" + "{:.4f}".format(aes_decryption_time * 10 ** 3) + "ms, Decrytion time: " + "{:.4f}".format(timeit.default_timer() - file_decryption_time) + "sec")
+        file_dec_time_lable.config(text="AES Decryption:" + "{:.4f}".format(aes_decryption_time * 10 ** 3) + "ms, DNA Decrytion: " + "{:.4f}".format(timeit.default_timer() - file_decryption_time) + "sec")
 
         messagebox.showinfo("Success", "Decrypted Data and Secret message are stored as txt Files!")
 
@@ -83,6 +92,7 @@ def File_Dec(selected_file_entry,field_char):
 
 def File_Enc(selected_file_entry, field_char, newfield_char):
     try:
+        file_encryption_time = timeit.default_timer()
         # Get the path of the selected file
         file_path = selected_file_entry.get()
         
@@ -93,7 +103,17 @@ def File_Enc(selected_file_entry, field_char, newfield_char):
         # Get the key and secret message
         normal_key = field_char.get()
         secret_msg = newfield_char.get()
-
+        
+        if not normal_key:
+            messagebox.showerror("Error", "Please enter Key")
+            return
+        elif len(normal_key) != 6:
+            messagebox.showerror("Error", "Please enter a key with length 6")
+            return
+        elif any(char.isdigit() for char in normal_key):
+            messagebox.showerror("Error", "Key cannot contain digits")
+            return
+        
         similarity_before = calculate_cosine_similarity(plaintext, plaintext)
 
         # Apply differential privacy
@@ -130,10 +150,11 @@ def File_Enc(selected_file_entry, field_char, newfield_char):
 
 
         # Encode the DNA encrypted key
+        aes_encryption_time = timeit.default_timer()
         aes_key = dna_encrypted_key.encode()
-
         # Encrypt the obfuscated plaintext using AES
         encrypted_text = aes_encrypt(aes_key, obfuscated_plaintext)
+        aes_encryption_execution_time = timeit.default_timer() - aes_encryption_time
 
         # Embed the secret message using steganography
         encrypted_text_with_secret = embed_secret_data(encrypted_text, secret_msg)
@@ -143,12 +164,14 @@ def File_Enc(selected_file_entry, field_char, newfield_char):
         # Save the encrypted stego data to a text file
         with open("encrypted_data.txt", 'wb') as encrypted_file:
             encrypted_file.write(encrypted_text_with_secret)
+        print("AES Encrytion:" + "{:.4f}".format(aes_encryption_execution_time * 10 ** 3) + "ms, DNA Encrytion: " + "{:.4f}".format(timeit.default_timer() - file_encryption_time) + "sec")
+        file_enc_time_lable.config(text="AES Encrytion:" + "{:.4f}".format(aes_encryption_execution_time * 10 ** 3) + "ms, DNA Encrytion: " + "{:.4f}".format(timeit.default_timer() - file_encryption_time) + "sec")
 
         messagebox.showinfo("Success", "Encrypted File is stored as encrypted_data.txt!")
 
-        field_char.set("")
-        newfield_char.set("")
-        selected_file_entry.delete(0, END)
+      #  field_char.set("")
+       # newfield_char.set("")
+       # selected_file_entry.delete(0, END)
 
     except Exception as e:
         messagebox.showerror("Error", f"Encryption failed: {str(e)}")
@@ -157,6 +180,7 @@ def File_Enc(selected_file_entry, field_char, newfield_char):
 
 def Dec(field_char):
     try:
+        decryption_time = timeit.default_timer()
         cipher_txt=e_text.get("1.0",'end')
         normal_key=field_char.get()
         dna_encrypted_key=dna_encrypt(normal_key)
@@ -165,7 +189,9 @@ def Dec(field_char):
 
         aes_key = dna_encrypted_key.encode()
 
+        aes_decryption_time = timeit.default_timer()
         decrypted_text = aes_decrypt(aes_key, encrypted_text_[:encrypted_text_length])
+        aes_decryption_time = timeit.default_timer() - aes_decryption_time
 
         print("Decrypted text : ",decrypted_text)
 
@@ -184,6 +210,8 @@ def Dec(field_char):
         text3.delete(1.0, END)  
         text3.insert(END, extracted_secret_data)
 
+        decryption_time_lable.config(text="AES Decryption:" + "{:.4f}".format(aes_decryption_time * 10 ** 3) + "ms, DNA Decryption: " + "{:.4f}".format(timeit.default_timer() - decryption_time) + "sec")
+
         messagebox.showinfo("Success", "Decryption successful!")
 
     except:
@@ -195,9 +223,27 @@ def Dec(field_char):
 def Enc(t_area1,field_char,newfield_char):
     try:
 
-        normal_key=field_char.get()
-        plaintext=t_area1.get("1.0",'end')
-        secret_msg=newfield_char.get()
+        normal_key=field_char.get().strip()
+        plaintext=t_area1.get("1.0",'end').strip()
+        secret_msg=newfield_char.get().strip()
+        encryption_starting_time2 = timeit.default_timer()
+
+        if not normal_key:
+            messagebox.showerror("Error", "Please enter Key")
+            return
+        elif len(normal_key) != 6:
+            messagebox.showerror("Error", "Please enter a key with length 6")
+            return
+        elif any(char.isdigit() for char in normal_key):
+            messagebox.showerror("Error", "Key cannot contain digits")
+            return
+        
+        if not secret_msg:
+            messagebox.showerror("Error", "Please enter secret message")
+            return
+        if not plaintext:
+            messagebox.showerror("Error", "Please enter a plain text")
+            return
 
         print("\nKey : ",normal_key)
         print("\nPlainText : ",plaintext)
@@ -251,9 +297,10 @@ def Enc(t_area1,field_char,newfield_char):
         listbox.insert(END, "Perform DNA Encryption on Key...")
         listbox.insert(END, dna_encrypted_key)
 
-
         aes_key = dna_encrypted_key.encode()
+        aes_encryption_time_ = timeit.default_timer()
         encrypted_text = aes_encrypt(aes_key, obfuscated_plaintext)
+        aes_encryption_time_ = timeit.default_timer() - aes_encryption_time_
 
         # Step 4: Embed secret data using steganography
         global encrypted_text_,encrypted_text_length
@@ -262,7 +309,7 @@ def Enc(t_area1,field_char,newfield_char):
         print("----------------------------------")
         
         listbox.insert(END, "After Encryption and Steganography")
-        listbox.insert(END, encrypted_text)
+        listbox.insert(END, encrypted_text_)
 
         print("----------------------------------")
 
@@ -276,11 +323,15 @@ def Enc(t_area1,field_char,newfield_char):
         e_text.insert(END, encrypted_text_)  # Insert encrypted text
         e_text.config(state="disabled")
 
+        execution_time = timeit.default_timer() - encryption_starting_time2
+        time_lable.config(text=f"Encryption Time: {round(execution_time, 4)} Sec")
+        time_lable.config(text="AES Encrytion:" + "{:.4f}".format(aes_encryption_time_ * 10 ** 3) + "ms, DNA Encrytion: " + "{:.4f}".format(execution_time) + "sec")
+
         messagebox.showinfo("Success", "Encrypted successful!")
 
-        field_char.set("")  # Clear entry field value
-        t_area1.delete("1.0", END)  # Clear text field value
-        newfield_char.set("")
+        # field_char.set("")  # Clear entry field value
+        # t_area1.delete("1.0", END)  # Clear text field value
+        # newfield_char.set("")
 
     except:
         messagebox.showerror("Error", "Provide Key with correct length!")
@@ -333,7 +384,7 @@ def Test_Page():
     my_label.place(x=100, y=120)
     
    
-    global field_char,input_filed1,newfield_char,listbox
+    global field_char,input_filed1,newfield_char,listbox, time_lable
     field_char=StringVar()
     newfield_char=StringVar()
     t_area1=Text(s1_frame,height=6,width=54)
@@ -343,6 +394,9 @@ def Test_Page():
 
     input_filed2 = Entry(s1_frame, textvariable=newfield_char, bd=2, width=30)
     input_filed2.place(x=350, y=80)
+
+    time_lable = Label(_root_window, text="", font=('Times', 8), bg="#AFE1AF")
+    time_lable.place(x=280, y=580)
  
     btn_up = Button(
         s1_frame, text="Encrypt",width=20,height=2, command=lambda: Enc(t_area1,field_char,newfield_char), bg="gold3")
@@ -381,11 +435,11 @@ def Test_Page():
                    font="arial 12 bold", bg="#C9CC3F")
     s2_title_.place(x=140, y=250)
 
-    my_label = Label(widget_frame, text="Decrypted Data:", font="arial 12 bold", bg="#C9CC3F")
-    my_label.place(x=140, y=330)
+    # my_label = Label(widget_frame, text="Decrypted Data:", font="arial 12 bold", bg="#C9CC3F")
+    # my_label.place(x=140, y=330)
    
 
-    global field_char1,text2,text3
+    global field_char1,text2,text3, decryption_time_lable
     field_char1=StringVar()
 
 
@@ -394,6 +448,9 @@ def Test_Page():
 
     text2=Text(widget_frame,height=6,width=50)
     text2.place(x=140,y=370)
+
+    decryption_time_lable = Label(_root_window, text="", font=('Times', 8), bg="#C9CC3F")
+    decryption_time_lable.place(x=1000, y=470)
 
     my_label_ = Label(widget_frame, text="Secret Message:", font="arial 12 bold", bg="#C9CC3F")
     my_label_.place(x=140, y=500)
@@ -442,10 +499,14 @@ def Test_Page2():
         selected_file_entry.delete(0, END)
         selected_file_entry.insert(END, selected_file)
 
+    global field_char, newfield_char, listbox, file_enc_time_lable
+
+    file_enc_time_lable = Label(_root_window, text="", font=('Times', 9), bg="#AFE1AF")
+    file_enc_time_lable.place(x=300, y=300)
+
     choose_file_btn = Button(s1_frame, text="Choose File", command=choose_file)
     choose_file_btn.place(x=100, y=320)
 
-    global field_char, newfield_char, listbox
     field_char = StringVar()
     newfield_char = StringVar()
 
@@ -486,7 +547,11 @@ def Test_Page2():
     choose_encrypted_file_btn = Button(widget_frame, text="Choose File", command=choose_encrypted_file)
     choose_encrypted_file_btn.place(x=110, y=270)
 
-    global field_char1
+    global field_char1, file_dec_time_lable
+
+    file_dec_time_lable = Label(_root_window, text="", font=('Times', 9), bg="#C9CC3F")
+    file_dec_time_lable.place(x=990, y=255)
+
     field_char1 = StringVar()
 
     input_filed1 = Entry(widget_frame, textvariable=field_char1, bd=2, width=30)

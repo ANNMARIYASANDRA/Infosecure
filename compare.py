@@ -58,8 +58,8 @@ def measure_performance(func, *args, **kwargs):
     return result, execution_time
 
 # Take input from the user
-plaintext = "Binary neural networks are particularly useful in scenarios where resource constraints are a concern, such as in edge computing or IoT devices. However, they may suffer from reduced representational capacity compared to their full-precision counterparts."
-normal_key = "my_key"
+plaintext = "Machine learning is a subfield of artificial intelligence that uses algorithms to learn from data and perform tasks without explicit instructions"
+normal_key = "sjfgth"
 
 # Step 1: DNA Encryption
 dna_encrypted_key, dna_encryption_time = measure_performance(dna_encrypt, normal_key)
@@ -82,8 +82,19 @@ encryption_throughput = len(plaintext) / aes_encryption_time
 # Calculate decryption throughput (bytes per second)
 decryption_throughput = len(decrypted_text_aes.encode()) / aes_decryption_time
 
+print("DNA Encryption time: ", dna_encryption_time, "\nAES Encryption time: ", aes_encryption_time, "\nAES Decryption time: ", aes_decryption_time)
+
 print("\nAES Encryption Throughput:", encryption_throughput, "bytes/sec")
 print("AES Decryption Throughput:", decryption_throughput, "bytes/sec")
+
+# Plotting the comparison graph
+algorithms = ['Encryption', 'Decryption']
+execution_times = [(dna_encryption_time + aes_encryption_time)*1000, (dna_encryption_time + aes_decryption_time)*1000]
+
+plt.bar(algorithms, execution_times, color=['blue', 'green'])
+plt.ylabel('Execution Time (seconds)')
+plt.title('Performance')
+plt.show()
 
 # Plotting the comparison graph
 algorithms = ['AES Encryption', 'AES Decryption']
@@ -96,10 +107,10 @@ plt.show()
 
 
 # Plotting the comparison graph
-algorithms = ['AES Encryption', 'AES Decryption']
-throughputs = [encryption_throughput, decryption_throughput]
+# algorithms = ['AES Encryption', 'AES Decryption']
+# throughputs = [encryption_throughput, decryption_throughput]
 
-plt.bar(algorithms, throughputs, color=['blue', 'green'])
-plt.ylabel('Throughput (bytes/sec)')
-plt.title('AES Throughput')
-plt.show()
+# plt.bar(algorithms, throughputs, color=['blue', 'green'])
+# plt.ylabel('Throughput (bytes/sec)')
+# plt.title('AES Throughput')
+# plt.show()

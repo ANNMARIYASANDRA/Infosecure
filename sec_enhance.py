@@ -1,3 +1,5 @@
+import timeit
+
 def apply_dp(plaintext):
     """
     Applies a XOR encryption to the plaintext.
@@ -8,6 +10,7 @@ def apply_dp(plaintext):
     Returns:
     str: The encrypted text.
     """
+    dp_execution_time = timeit.default_timer()
     # Create an empty string to store the encrypted text
     encrypted_text = ""
 
@@ -18,6 +21,7 @@ def apply_dp(plaintext):
         # Append the encrypted character to the encrypted_text string
         encrypted_text += encrypted_char
 
+    print("Execution time for diffential privacy in encryption:", (timeit.default_timer() - dp_execution_time) * 10 ** 3, "Milliseconds")
     # Return the encrypted text
     return encrypted_text
 
@@ -34,12 +38,14 @@ def embed_secret_data(encrypted_text, secret_data):
     Returns:
     bytes: The stego text containing the encrypted text and embedded secret data.
     """
+    dp_decryption_time = timeit.default_timer()
     # Encode the secret data to bytes
     secret_data_bytes = secret_data.encode()
     
     # Append the secret data bytes to the encrypted text
     stego_text = encrypted_text + secret_data_bytes
     
+    print("Execution time for diffential privacy in decryption:", (timeit.default_timer() - dp_decryption_time) * 10 ** 3, "Milliseconds")
     return stego_text
 
 
